@@ -120,6 +120,11 @@ Mantém uma linha por código (rastreio, pedido...) com os dados do export mais
 recente, pela data no nome do arquivo (`AAAA-MM-DD_HH-MM-SS`) ou pela data do
 arquivo. Aceita `.csv` e `.zip`.
 
+Os exports são alinhados pelo nome da coluna, e o resultado tem a união de
+todas as colunas, na ordem em que aparecem pela primeira vez. Uma coluna que
+só existe em um export mais novo (por exemplo `delivery_attempts`) é mantida, e
+as linhas de exports mais antigos que não a têm ficam com o valor vazio.
+
 ### `clean`: padronizar texto em CSV e Excel
 
 ```bash

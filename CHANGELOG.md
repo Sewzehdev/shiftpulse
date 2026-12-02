@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `shiftpulse merge` no longer drops columns that only appear in later
+  exports. The output now has the union of all columns, in order of first
+  appearance, and earlier rows get an empty value for them.
+
 ## [0.1.0] - 2026-12-02
 
 ### Added

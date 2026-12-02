@@ -156,7 +156,8 @@ class HourlyData:
 
 
 def parse_date(value: str) -> tuple[str, int | None] | None:
-    """Read ``2026-03-02``, ``2026-03-02 14:00`` or ``02/03/2026 14`` (day first).
+    """Read ``2026-03-02``, ``2026/03/02``, ``02/03/2026``, ``02.03.2026`` or
+    ``02-03-2026`` (day first), each optionally followed by an hour.
 
     Returns the ISO date and the hour when the value carries one.
 
@@ -164,14 +165,14 @@ def parse_date(value: str) -> tuple[str, int | None] | None:
     ('2026-03-02', 14)
     """
     text = str(value).strip()
-    match = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}))?", text)
-    if match:
-        year, month, day, hour = match.groups()
+    match = re.match(r"^(\d{1,4})([/.\-])(\d{1,2})\2(\d{1,4})(?:[T ]+(\d{1,2}))?", text)
+    if not match:
+        return None
+    first, _sep, second, third, hour = match.groups()
+    if len(first) == 4:
+        year, month, day = first, second, third
     else:
-        match = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})(?:\s+(\d{1,2}))?", text)
-        if not match:
-            return None
-        day, month, year, hour = match.groups()
+        day, month, year = first, second, third
     try:
         iso = date(int(year), int(month), int(day)).isoformat()
     except ValueError:

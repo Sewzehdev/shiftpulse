@@ -1,0 +1,38 @@
+name: Bug report
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! English or Portuguese are both fine.
+        **Please don't attach real company or customer data**; a few fictitious rows that show the problem are perfect.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The full command and the output or error message.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample input (fictitious)
+      description: The header and a few rows that reproduce the problem.
+      render: csv
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: Output of `shiftpulse --version`, your Python version and operating system.
+      placeholder: shiftpulse 0.1.0, Python 3.12, Windows 11
+    validations:
+      required: true

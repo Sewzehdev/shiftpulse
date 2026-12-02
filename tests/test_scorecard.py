@@ -23,6 +23,9 @@ def test_parse_date_formats():
     assert parse_date("2026-03-02") == ("2026-03-02", None)
     assert parse_date("2026-03-02T07:30") == ("2026-03-02", 7)
     assert parse_date("2/3/2026 14") == ("2026-03-02", 14)
+    assert parse_date("2026/03/02") == ("2026-03-02", None)
+    assert parse_date("02.03.2026") == ("2026-03-02", None)
+    assert parse_date("02-03-2026") == ("2026-03-02", None)
     assert parse_date("2026-02-30") is None
     assert parse_date("yesterday") is None
 

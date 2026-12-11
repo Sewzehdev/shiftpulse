@@ -122,8 +122,9 @@ def find_key(header: list[str], key: str | None = None) -> int | None:
 def merge_exports(exports: list[Export], key: str | None = None) -> MergeResult:
     """Merge exports oldest first; the newest row wins for each key.
 
-    The columns of the first export that has a key column define the output.
-    Later exports are aligned to them by column name.
+    The output columns are the union of the columns of every export that has a
+    key column, in order of first appearance. Exports are aligned by column
+    name, and a row gets an empty value for a column its export doesn't have.
     """
     ordered = sorted(exports, key=lambda e: (e.timestamp, e.name))
     header: list[str] = []
@@ -144,8 +145,10 @@ def merge_exports(exports: list[Export], key: str | None = None) -> MergeResult:
             report.error = "no key column"
             continue
         if not header:
-            header = file_header
+            header = list(file_header)
             key_name = file_header[key_index]
+        else:
+            header.extend(name for name in dict.fromkeys(file_header) if name not in header)
         positions = {name: i for i, name in reversed(list(enumerate(file_header)))}
         mapping = [positions.get(name) for name in header]
         for row in rows[1:]:
@@ -162,4 +165,6 @@ def merge_exports(exports: list[Export], key: str | None = None) -> MergeResult:
     if not header:
         looked_for = key or ", ".join(KEY_ALIASES)
         raise ShiftPulseError(f"No file has a key column (looked for: {looked_for}).")
-    return MergeResult(header, list(latest.values()), rows_read, reports, key_name)
+    # Columns added by later exports make the header longer than the rows kept from earlier ones.
+    rows = [row + [""] * (len(header) - len(row)) for row in latest.values()]
+    return MergeResult(header, rows, rows_read, reports, key_name)

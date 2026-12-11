@@ -22,7 +22,39 @@ def test_columns_are_aligned_by_name():
     first = Export("a.csv", "1", "Tracking Number,status,city\nT1,created,X\n")
     second = Export("b.csv", "2", "status;Tracking Number\ndelivered;T1\n")
     result = merge_exports([first, second])
+    assert result.header == ["Tracking Number", "status", "city"]
     assert result.rows == [["T1", "delivered", ""]]
+
+
+def test_columns_that_only_appear_in_later_exports_are_kept():
+    first = Export("a.csv", "1", "tracking,status\nT1,created\nT2,created\n")
+    second = Export(
+        "b.csv", "2", "tracking,status,delivery_attempts\nT1,delivered,2\nT3,created,0\n"
+    )
+    result = merge_exports([first, second])
+    assert result.header == ["tracking", "status", "delivery_attempts"]
+    # T2 only exists in the first export, so it gets an empty value for the new column.
+    assert result.rows == [
+        ["T1", "delivered", "2"],
+        ["T2", "created", ""],
+        ["T3", "created", "0"],
+    ]
+
+
+def test_new_columns_keep_the_order_of_first_appearance():
+    first = Export("a.csv", "1", "tracking,status\nT1,created\n")
+    second = Export("b.csv", "2", "tracking,carrier,status,eta\nT1,DHL,shipped,2026-03-05\n")
+    third = Export("c.csv", "3", "eta,tracking,notes,carrier\n2026-03-06,T1,late,DHL\n")
+    result = merge_exports([first, second, third])
+    assert result.header == ["tracking", "status", "carrier", "eta", "notes"]
+    assert result.rows == [["T1", "", "DHL", "2026-03-06", "late"]]
+
+
+def test_columns_of_files_without_a_key_are_not_added():
+    good = Export("good.csv", "1", "tracking,status\nT1,ok\n")
+    bad = Export("bad.csv", "2", "foo,bar\n1,2\n")
+    result = merge_exports([good, bad])
+    assert result.header == ["tracking", "status"]
 
 
 def test_tracking_number_is_preferred_over_order_id():

@@ -143,6 +143,11 @@ file date) and keeps one row per key with the latest values. The key defaults
 to the first column named like *tracking number*, *tracking*, *rastreio* or
 *order id*.
 
+Exports are aligned by column name, and the output has the union of all their
+columns, in order of first appearance. A column that only shows up in a later
+export (for example `delivery_attempts`) is kept, and rows from earlier exports
+that don't have it get an empty value.
+
 ### `clean`: standardize text in CSV and Excel files
 
 ```bash

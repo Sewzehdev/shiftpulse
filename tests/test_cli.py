@@ -1,4 +1,5 @@
 import json
+import shlex
 
 import pytest
 
@@ -77,3 +78,25 @@ def test_invalid_limit(examples, capsys):
 def test_expand_paths_without_matches(tmp_path):
     with pytest.raises(ShiftPulseError, match="No file matches"):
         expand_paths([str(tmp_path / "*.csv")])
+
+
+def test_demo_command(tmp_path, examples, capsys, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert main(["demo", "try it"]) == 0
+    printed = [x.strip() for x in capsys.readouterr().out.splitlines() if "  shiftpulse " in x]
+    # every suggested command runs as printed
+    for line in printed:
+        assert main(shlex.split(line.replace("\\", "/"))[1:]) == 0
+    assert len(printed) == 4
+    for file in examples.rglob("*.csv"):
+        copy = tmp_path / "try it" / file.relative_to(examples)
+        assert read_table(copy) == read_table(file)
+
+
+def test_demo_does_not_overwrite(tmp_path, capsys):
+    mine = tmp_path / "hourly.csv"
+    mine.write_text("mine")
+    assert main(["demo", str(tmp_path)]) == 2
+    assert main(["demo", str(mine)]) == 2
+    assert mine.read_text() == "mine"
+    assert "not an empty folder" in capsys.readouterr().err

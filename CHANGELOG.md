@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `shiftpulse demo <folder>`: write the example files and print the commands to
+  try them, so `pip` users can test without cloning the repository.
+
 ### Fixed
 
 - `shiftpulse merge` no longer drops columns that only appear in later

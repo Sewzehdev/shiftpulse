@@ -60,6 +60,7 @@ src/shiftpulse/
   messages.py   every user-facing text, per language, and number formatting
   merge.py      merge repeated exports, newest row wins per key
   clean.py      text standardization and combining files
+  demo.py       writes the fictitious example files
   cli.py        the `shiftpulse` command
 tests/          pytest tests
 examples/       fictitious sample files (regenerate with examples/make_examples.py)

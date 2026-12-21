@@ -12,6 +12,7 @@ from pathlib import Path
 
 from . import __version__, messages
 from .clean import SOURCE_COLUMN, CleanOptions, clean_file, combine_files
+from .demo import write_examples
 from .merge import load_exports, merge_exports
 from .scorecard import (
     DEFAULT_SHIFTS,
@@ -177,6 +178,23 @@ def cmd_combine(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_demo(args: argparse.Namespace) -> int:
+    folder = Path(args.folder)
+    if folder.exists() and (not folder.is_dir() or any(folder.iterdir())):
+        raise ShiftPulseError(f"{folder} already exists and is not an empty folder.")
+    write_examples(folder)
+    print(f"Example files (fictitious data) written to {folder}. Try:")
+    print()
+    for command, name, options in (
+        ("scorecard", "hourly.csv", ""),
+        ("scorecard", "hourly_pt-BR.csv", " --lang pt-BR --format message"),
+        ("merge", "tracking", f' -o "{folder.joinpath("tracking.csv")}"'),
+        ("clean", "messy_products.csv", " --upper"),
+    ):
+        print(f'  shiftpulse {command} "{folder / name}"{options}')
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="shiftpulse",
@@ -220,6 +238,10 @@ def build_parser() -> argparse.ArgumentParser:
     cb.add_argument("-o", "--output", required=True, help="output .csv or .xlsx")
     cb.add_argument("--source-column", default=SOURCE_COLUMN)
     cb.set_defaults(func=cmd_combine)
+
+    dm = sub.add_parser("demo", help="write example files to try the other commands")
+    dm.add_argument("folder", help="new or empty folder, e.g. try-shiftpulse")
+    dm.set_defaults(func=cmd_demo)
     return parser
 
 

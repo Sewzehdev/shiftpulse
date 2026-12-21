@@ -29,7 +29,14 @@ Sem o `[excel]`, lê e grava só CSV.
 
 ## Começo rápido
 
-Clone o repositório para ter os arquivos de exemplo (todos os dados são fictícios):
+Depois de instalar, grave os arquivos de exemplo (todos os dados são fictícios)
+numa pasta nova e veja os comandos para testar:
+
+```bash
+shiftpulse demo teste-shiftpulse
+```
+
+Ou clone o repositório, que tem os mesmos arquivos em `examples/`:
 
 ```bash
 git clone https://github.com/Sewzehdev/shiftpulse

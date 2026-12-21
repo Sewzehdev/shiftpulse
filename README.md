@@ -33,7 +33,14 @@ Without `[excel]` it reads and writes CSV only.
 
 ## Quick start
 
-Clone the repository to get the example files (all data is fictitious):
+After installing, write the example files (all data is fictitious) to a new
+folder and see the commands to try:
+
+```bash
+shiftpulse demo try-shiftpulse
+```
+
+Or clone the repository, which has the same files in `examples/`:
 
 ```bash
 git clone https://github.com/Sewzehdev/shiftpulse

@@ -191,7 +191,7 @@ print(summary_message(summary, alerts, lang="en"))
 Planned, and open for contributions (see the
 [issues](https://github.com/Sewzehdev/shiftpulse/issues)):
 
-- More languages for the messages (Spanish first).
+- More languages for the messages.
 - Send the message to Slack/Teams through an incoming webhook.
 - Read legacy `.xls` files.
 - Keep columns that only appear in later exports when merging.

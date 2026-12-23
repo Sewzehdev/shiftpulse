@@ -1,7 +1,9 @@
 import math
+from string import Formatter
 
 import pytest
 
+from shiftpulse.messages import LANGUAGES, MESSAGES
 from shiftpulse.scorecard import (
     Shift,
     ShiftPulseError,
@@ -163,6 +165,26 @@ def test_message_in_both_languages():
         "Atualizado até 07h59 (2 de 8 h)",
     ]
     assert "*Pontos de atenção*" in pt
+
+
+def test_message_in_spanish():
+    rows = [("2026-03-02", h, "Picking", 1000, 1500, 5) for h in (6, 7)]
+    summary = summarize(load_hourly(make_csv(rows)))
+    es = summary_message(summary, find_alerts(summary), "es")
+    assert es.splitlines()[:2] == [
+        "*ShiftPulse · A · 02/03/2026*",
+        "Actualizado hasta las 07:59 (2 de 8 h)",
+    ]
+    assert "🔴 Picking: 2.000 / 3.000 (67%)" in es
+    assert "*Puntos de atención*" in es
+
+
+@pytest.mark.parametrize("lang", [lang for lang in LANGUAGES if lang != "en"])
+def test_translations_keep_keys_and_placeholders(lang):
+    def fields(table):
+        return {key: {f[1] for f in Formatter().parse(text) if f[1]} for key, text in table.items()}
+
+    assert fields(MESSAGES[lang]) == fields(MESSAGES["en"])
 
 
 def test_custom_shifts():

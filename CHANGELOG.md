@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows
 
 - `shiftpulse demo <folder>`: write the example files and print the commands to
   try them, so `pip` users can test without cloning the repository.
+- Spanish (`--lang es`) for the scorecard, the alerts and the chat message.
 
 ### Fixed
 

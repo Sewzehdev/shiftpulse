@@ -96,6 +96,50 @@ MESSAGES: dict[str, dict[str, str]] = {
         "status.red": "vermelho",
         "total": "TOTAL",
     },
+    "es": {
+        "decimal": ",",
+        "thousands": ".",
+        "date": "{day}/{month}/{year}",
+        "time": "{hour:02d}:59",
+        "alert.below_target": "{area} va en {attainment} de la meta hasta ahora.",
+        "alert.below_target.critical": "{actual} de {target} unidades hasta ahora.",
+        "alert.below_target.warning": "Faltan {gap} unidades para volver a la meta.",
+        "alert.projection": "{area} cerraría el turno con {projected} de la meta.",
+        "alert.projection.detail": (
+            "Proyección de {projection} para una meta de {shift_target}, "
+            "al ritmo de las últimas 2 horas."
+        ),
+        "alert.drop": "{area} cayó {drop} en la última hora.",
+        "alert.drop.detail": (
+            "{last_hour} unidades contra un promedio de {average} "
+            "en las horas anteriores del turno."
+        ),
+        "alert.all_clear": "Ningún área fuera de los límites en este turno.",
+        "summary.title": "*ShiftPulse · {shift} · {date}*",
+        "summary.in_progress": "Actualizado hasta las {time} ({hours} de {total_hours} h)",
+        "summary.closed": "Turno cerrado ({hours} de {total_hours} h)",
+        "summary.total": "*Total:*",
+        "summary.projection": "Proyección de cierre: {projection} de {shift_target} ({projected})",
+        "summary.watch": "*Puntos de atención*",
+        "report.heading": "Turno {shift} · {date} · {state}",
+        "report.in_progress": "en curso ({hours} de {total_hours} h)",
+        "report.closed": "cerrado ({hours} de {total_hours} h)",
+        "report.alerts": "Alertas",
+        "report.message": "Mensaje (listo para pegar)",
+        "report.skipped": "{count} fila(s) omitida(s) (sin fecha, hora, área o números).",
+        "column.area": "Área",
+        "column.actual": "Real",
+        "column.target": "Meta",
+        "column.attainment": "Cumpl.",
+        "column.projection": "Proyección",
+        "column.projected": "Proy. %",
+        "column.uph": "UPH",
+        "column.status": "Estado",
+        "status.green": "verde",
+        "status.yellow": "amarillo",
+        "status.red": "rojo",
+        "total": "TOTAL",
+    },
 }
 
 LANGUAGES = tuple(MESSAGES)
